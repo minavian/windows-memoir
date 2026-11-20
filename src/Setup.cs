@@ -172,7 +172,7 @@ namespace Memoir {
                 key.SetValue("InstallLocation", target);
                 key.SetValue("UninstallString", "\"" + exe + "\" --uninstall");
                 key.SetValue("QuietUninstallString", "\"" + exe + "\" --uninstall --quiet");
-                key.SetValue("Comments", "Your screen time, kept on your computer");
+                key.SetValue("Comments", "This app tracks your screen time and summarizes it.");
                 key.SetValue("URLInfoAbout", "https://memoir.minavian.com");
                 key.SetValue("HelpLink", "mailto:iamminavian@gmail.com");
                 key.SetValue("InstallDate", DateTime.Now.ToString("yyyyMMdd"));

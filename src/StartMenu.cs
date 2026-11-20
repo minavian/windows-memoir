@@ -55,7 +55,7 @@ namespace Memoir {
             try {
                 link.SetPath(target);
                 link.SetWorkingDirectory(appDirectory);
-                link.SetDescription("Your screen time, kept on your computer");
+                link.SetDescription("This app tracks your screen time and summarizes it.");
                 link.SetIconLocation(String.IsNullOrEmpty(icon) ? target : icon, 0);
                 ((IPersistFile)link).Save(ShortcutPath, true);
             } finally { Marshal.ReleaseComObject(link); }

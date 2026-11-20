@@ -1,6 +1,6 @@
 using System.Reflection;
 [assembly: AssemblyTitle("Memoir")]
-[assembly: AssemblyDescription("Local screen time for Windows apps and websites")]
+[assembly: AssemblyDescription("This app tracks your screen time and summarizes it.")]
 [assembly: AssemblyCompany("Mina Vian")]
 [assembly: AssemblyProduct("Memoir")]
 [assembly: AssemblyCopyright("Made by Mina Vian")]
