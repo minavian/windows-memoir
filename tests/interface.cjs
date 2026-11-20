@@ -1,4 +1,4 @@
-const { chromium } = require(process.env.MEMOIR_PLAYWRIGHT || 'C:/Users/messo/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.MEMOIR_PLAYWRIGHT || require('node:path').join(require('node:os').homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
