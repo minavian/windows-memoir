@@ -78,7 +78,7 @@ Line endings: compare with `diff --strip-trailing-cr` (or `git diff`), or every 
 - The report's gear closes the window (`web/pull-close.js`, loaded by `desktop-bridge.js` on `recap.html`): pulled down past 84 px it closes, pulled up 20 px it toggles full screen, and resting by it for a second shows the hint (a nudge, a red X, "Pull to close"). It adds `.pull-label`, `.pull-track` and a `.g-full` icon to `#settings`; a port that changes the gear's markup (`#settings-btn`, `.g-gear`, `.g-close`) must keep them working.
 - Today by the clock (`popup.html?flyout`) gets a close button beside Resume (`web/popup-close.js`, the extension's popup's own, closing Today with `window.close` here): it moves `#resume` into a `.close-side` wrapper at the end of `.top`.
 - `shared/context-menu.js`: on Windows the right-click menu ends with Full screen (or Exit full screen, F11) and Close (Alt+F4); in Today, Close only. Icons `expand`, `shrink`, `close`.
-- `recap.js`'s tour: a step "Pull to close" before "That’s the tour", with its watcher `onPulled` (it sets `data-pull-tour`, so a pull springs back and fires `memoir:pulled`).
+- `recap.js`'s tour: a step "Pull to close" before "That’s the tour", with its watcher `onPulled` (it sets `data-pull-tour`, so a pull springs back and fires `memoir:pulled`). The simplified tour's last step, "The gear", has a second task, the gear pulled up for full screen, with its watcher `onFullScreen` (it watches `win-full` on the page).
 
 ## Data contract
 
