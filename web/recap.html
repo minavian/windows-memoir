@@ -193,7 +193,7 @@
                     </div>
                     <div class="p-row">
                       <span><b>Tutorial</b></span>
-                      <button class="btn btn-secondary btn-xs replay-btn" id="replay-tour" type="button"><svg><use href="#i-play"/></svg>Replay</button>
+                      <button class="btn btn-secondary btn-xs replay-btn" id="replay-tour" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tour-pop"><svg><use href="#i-play"/></svg>Replay</button>
                     </div>
                     <div class="p-row">
                       <span><b>How <span class="wordmark-plain">Memoir</span> works</b></span>
@@ -404,6 +404,15 @@
       <button class="ip-choice" type="button" data-mode="fresh" style="--d:110ms"><b>Start from today</b><small>Days from before stay where they are</small></button>
     </div>
     <button class="ip-cancel" type="button" data-mode="" style="--d:150ms">Cancel</button>
+  </div>
+  <!-- Tutorial in Settings: the simplified tour or the full one (recap.js askTour) -->
+  <div class="pop import-pop tour-pop" id="tour-pop" role="dialog" aria-labelledby="tp-title" hidden>
+    <p class="ip-title" id="tp-title">Which tutorial?</p>
+    <div class="ip-choices">
+      <button class="ip-choice" type="button" data-tour="simple" style="--d:70ms"><b>Simplified</b><small>The basics, in 4 steps</small></button>
+      <button class="ip-choice" type="button" data-tour="full" style="--d:110ms"><b>Full</b><small>Every part of <span class="wordmark-plain">Memoir</span>, step by step</small></button>
+    </div>
+    <button class="ip-cancel" type="button" data-tour="" style="--d:150ms">Cancel</button>
   </div>
   <!-- Memoir for Windows: turning off Start with Windows asks first, grown out of the switch: what Memoir costs (its
        RAM: the recorder's, right now, as Task Manager shows it; its CPU: measured in the notification area, on the PC

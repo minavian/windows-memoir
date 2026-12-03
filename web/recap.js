@@ -94,6 +94,8 @@ const linkPop = new MorphPopover($('link-pop'), { radius: 16 });
 const startupPop = new MorphPopover($('startup-pop'), { radius: 16 });
 const guidePop = new MorphPopover($('guide-pop'), { radius: 16 });
 const browsersPop = new MorphPopover($('browsers-pop'), { radius: 16 });
+// Tutorial in Settings: the simplified tour or the full one (askTour)
+const tourPick = new MorphPopover($('tour-pop'), { radius: 16, onClose: () => $('replay-tour').setAttribute('aria-expanded', 'false') });
 // the author's name in Settings: where bug reports go, and my website; the wordmark beside it: Memoir's
 // website (shared/mail-pop.js)
 const author = mailPop($('author'), $('author-pop'), {
@@ -3451,6 +3453,7 @@ function closeSettings(focusTrigger = false) {
   dustNap = setTimeout(() => dust.pause(true), 900);
   answerImport(null, true);
   closeLink(true);
+  closeTourPick(true);
   closeGuide(true);
   closeBrowsers(true);
   closeStartup(true);
@@ -4390,6 +4393,14 @@ function askLink() {
 }
 function closeLink(instant = false) { if (!$('link-pop').hidden) linkPop.close({ instant }); }
 
+// Tutorial in Settings: which tour, the simplified one (4 steps) or the full one, grown out of Replay
+function askTour(from) {
+  tourPick.open(from);
+  from.setAttribute('aria-expanded', 'true');
+  $('tour-pop').querySelector('[data-tour="simple"]').focus({ preventScroll: true });
+}
+function closeTourPick(instant = false) { if (!$('tour-pop').hidden) tourPick.close({ instant }); }
+
 // Memoir for Windows: how to connect a browser, from the row's Guide (nothing linked) or Connect another browser
 let guideFrom = null;
 function openGuide(from) {
@@ -4767,6 +4778,7 @@ function wire() {
       else if (importAnswer) { answerImport(null); $('import').focus({ preventScroll: true }); }
       else if (startupPop.isOpen) { closeStartup(); $('set-startup').focus({ preventScroll: true }); }
       else if (linkPop.isOpen) { closeLink(); $('link-btn').focus({ preventScroll: true }); }
+      else if (tourPick.isOpen) { closeTourPick(); $('replay-tour').focus({ preventScroll: true }); }
       else if (guidePop.isOpen) { closeGuide(); guideFrom?.focus({ preventScroll: true }); }
       else if (browsersPop.isOpen) { closeBrowsers(); browsersFrom?.focus({ preventScroll: true }); }
       else if (footOpen()) { const [p] = footOpen(); p.close(); p.focusTrigger(); }
@@ -4938,9 +4950,10 @@ function wire() {
   });
   document.addEventListener('pointerdown', e => {
     if (e.target.closest('.pk-layer, .gx-layer, .tour')) return;
-    if ($('settings').classList.contains('open') && !e.target.closest('#settings, #ex-pick, #import-pop, #link-pop, #guide-pop, #browsers-pop, #startup-pop, #author-pop, #site-pop, #privacy-pop')) closeSettings();
+    if ($('settings').classList.contains('open') && !e.target.closest('#settings, #ex-pick, #import-pop, #link-pop, #tour-pop, #guide-pop, #browsers-pop, #startup-pop, #author-pop, #site-pop, #privacy-pop')) closeSettings();
     if (importAnswer && !e.target.closest('#import-pop')) answerImport(null);
     if (linkPop.isOpen && !e.target.closest('#link-pop, #link-btn')) closeLink();
+    if (tourPick.isOpen && !e.target.closest('#tour-pop, #replay-tour')) closeTourPick();
     if (startupPop.isOpen && !e.target.closest('#startup-pop, #startup-row .switch')) closeStartup();
     if (guidePop.isOpen && !e.target.closest('#guide-pop, .link-btn, #link-more')) closeGuide();
     if (browsersPop.isOpen && !e.target.closest('#browsers-pop, .link-who, #link-rows .link-btn')) closeBrowsers();
@@ -5272,6 +5285,7 @@ function wire() {
   $('settings-panel').addEventListener('scroll', () => {
     if (!$('import-pop').hidden) importPop.place($('import').getBoundingClientRect());
     if (!$('link-pop').hidden) linkPop.place($('link-btn').getBoundingClientRect());
+    if (!$('tour-pop').hidden) tourPick.place($('replay-tour').getBoundingClientRect());
     if (!$('startup-pop').hidden) startupPop.place(startupSwitch().getBoundingClientRect());
     if (!$('guide-pop').hidden && guideFrom) guidePop.place(guideFrom.getBoundingClientRect());
     if (!$('browsers-pop').hidden && browsersFrom?.isConnected) browsersPop.place(browsersFrom.getBoundingClientRect());
@@ -5389,9 +5403,15 @@ function wire() {
     if (e.target.checked) enterDemo();
     else exitDemo(true);
   });
-  $('replay-tour').addEventListener('click', () => {
+  // Tutorial: asks which tour first, the simplified one or the full one
+  $('replay-tour').addEventListener('click', e => (tourPick.isOpen ? closeTourPick() : askTour(e.currentTarget)));
+  $('tour-pop').addEventListener('click', e => {
+    const b = e.target.closest('[data-tour]');
+    if (!b) return;
+    if (!b.dataset.tour) { closeTourPick(); $('replay-tour').focus({ preventScroll: true }); return; }
+    const full = b.dataset.tour === 'full';
     closeSettings();
-    setTimeout(() => startTour(), reducedMotion() ? 0 : 380);
+    setTimeout(() => startTour({ full }), reducedMotion() ? 0 : 380);
   });
   $('limit-reset').addEventListener('click', e => openResetGauntlet(e.currentTarget));
 }

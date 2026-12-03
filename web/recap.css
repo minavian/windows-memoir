@@ -1516,6 +1516,9 @@ body { overflow: hidden; }
 .ip-choice:hover { background: var(--fill-2); }
 .ip-choice:focus-visible { outline: none; box-shadow: var(--ring); }
 .ip-choice:active { background: var(--fill-3); transform: scale(0.98); }
+/* Tutorial in Settings: which tour (recap.js askTour) */
+.tour-pop { width: 260px; }
+.tour-pop .ip-title { margin-bottom: 10px; }
 /* Memoir for Windows: turning off Start with Windows asks first (recap.js askStartupOff): grown out of the switch,
    what Memoir costs (its RAM counting up, the CPU's flat line drawing in; the asterisk: the PC it was measured
    on), then a small red Yes beside a wide No, keep it on */
